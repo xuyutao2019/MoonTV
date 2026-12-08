@@ -25,7 +25,7 @@ export interface AdminConfig {
     from: 'config' | 'custom';
     disabled?: boolean;
   }[];
-  LiveConfig: {
+  LiveConfig?: {
     key: string;
     name: string;
     url: string;
