@@ -69,6 +69,7 @@ export default async function RootLayout({
     imageProxy = config.SiteConfig.ImageProxy;
     doubanProxy = config.SiteConfig.DoubanProxy;
     disableYellowFilter = config.SiteConfig.DisableYellowFilter;
+    enableWebLive = config.SiteConfig.EnableWebLive ?? false;
     customCategories = config.CustomCategories.filter(
       (category) => !category.disabled
     ).map((category) => ({
@@ -86,6 +87,7 @@ export default async function RootLayout({
     DOUBAN_PROXY: doubanProxy,
     DISABLE_YELLOW_FILTER: disableYellowFilter,
     CUSTOM_CATEGORIES: customCategories,
+    ENABLE_WEB_LIVE: enableWebLive,
   };
 
   return (
