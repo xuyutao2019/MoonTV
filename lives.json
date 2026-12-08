@@ -1,0 +1,8 @@
+{
+  "fanmingming": {
+    "name": "直播精选",
+    "url": "https://live.fanmingming.com/tv/m3u/index.m3u",
+    "ua": "okhttp/3.15",
+    "epg": "https://live.fanmingming.cn/e.xml"
+  }
+}
