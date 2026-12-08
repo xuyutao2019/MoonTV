@@ -7,6 +7,7 @@ export interface AdminConfig {
     ImageProxy: string;
     DoubanProxy: string;
     DisableYellowFilter: boolean;
+    EnableWebLive: boolean;
   };
   UserConfig: {
     AllowRegister: boolean;
@@ -22,6 +23,16 @@ export interface AdminConfig {
     api: string;
     detail?: string;
     from: 'config' | 'custom';
+    disabled?: boolean;
+  }[];
+  LiveConfig: {
+    key: string;
+    name: string;
+    url: string;
+    ua?: string;
+    epg?: string;
+    from: 'config' | 'custom';
+    channelNumber?: number;
     disabled?: boolean;
   }[];
   CustomCategories: {
