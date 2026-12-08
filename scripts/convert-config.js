@@ -11,7 +11,6 @@ const projectRoot = path.resolve(__dirname, '..');
 
 // Paths
 const configPath = path.join(projectRoot, 'config.json');
-const livesPath = path.join(projectRoot, 'lives.json');
 const libDir = path.join(projectRoot, 'src', 'lib');
 const oldRuntimePath = path.join(libDir, 'runtime.ts');
 const newRuntimePath = path.join(libDir, 'runtime.ts');
@@ -37,18 +36,6 @@ try {
 } catch (err) {
   console.error('config.json 不是有效的 JSON:', err);
   process.exit(1);
-}
-
-// Merge lives.json into config (lives are kept in a separate file for easy maintenance)
-if (fs.existsSync(livesPath)) {
-  try {
-    const lives = JSON.parse(fs.readFileSync(livesPath, 'utf8'));
-    config.lives = { ...(config.lives || {}), ...lives };
-    console.log(`已合并 lives.json（${Object.keys(lives).length} 个直播源）`);
-  } catch (err) {
-    console.error('lives.json 不是有效的 JSON:', err);
-    process.exit(1);
-  }
 }
 
 // Prepare TypeScript file content
