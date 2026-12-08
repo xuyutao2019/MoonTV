@@ -672,7 +672,6 @@ function LivePageClient() {
             total_episodes: 1,
             save_time: Date.now(),
             search_title: '',
-            origin: 'live',
           });
         } else {
           // 如果已收藏，删除收藏
