@@ -34,6 +34,11 @@ export function getImageProxyUrl(): string | null {
 export function processImageUrl(originalUrl: string): string {
   if (!originalUrl) return originalUrl;
 
+  // doubanio.com images return 418 (anti-bot). Replace with cmliussss CDN mirror (verified 200), as LunaTV does.
+  if (originalUrl.includes('doubanio.com')) {
+    return originalUrl.replace(/img\d+\.doubanio\.com/g, 'img.doubanio.cmliussss.net');
+  }
+
   const proxyUrl = getImageProxyUrl();
   if (!proxyUrl) return originalUrl;
 
