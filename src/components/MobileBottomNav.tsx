@@ -2,7 +2,7 @@
 
 'use client';
 
-import { Clover, Film, Home, Radio, Search, Star, Tv } from 'lucide-react';
+import { Clover, Film, Home, Search, Star, Tv } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -42,16 +42,6 @@ const MobileBottomNav = ({ activePath }: MobileBottomNavProps) => {
 
   useEffect(() => {
     const runtimeConfig = (window as any).RUNTIME_CONFIG;
-    if (runtimeConfig?.ENABLE_WEB_LIVE) {
-      setNavItems((prevItems) => [
-        ...prevItems,
-        {
-          icon: Radio,
-          label: '直播',
-          href: '/live',
-        },
-      ]);
-    }
     if (runtimeConfig?.CUSTOM_CATEGORIES?.length > 0) {
       setNavItems((prevItems) => [
         ...prevItems,
