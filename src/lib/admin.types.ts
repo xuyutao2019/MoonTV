@@ -7,7 +7,7 @@ export interface AdminConfig {
     ImageProxy: string;
     DoubanProxy: string;
     DisableYellowFilter: boolean;
-    EnableWebLive: boolean;
+    EnableWebLive?: boolean;
   };
   UserConfig: {
     AllowRegister: boolean;
