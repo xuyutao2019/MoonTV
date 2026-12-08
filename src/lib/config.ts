@@ -22,14 +22,6 @@ interface ConfigFileStruct {
     type: 'movie' | 'tv';
     query: string;
   }[];
-  lives?: {
-    [key: string]: {
-      name: string;
-      url: string;
-      ua?: string;
-      epg?: string;
-    };
-  };
 }
 
 export const API_CONFIG = {
@@ -211,7 +203,6 @@ async function initConfig() {
             DoubanProxy: process.env.NEXT_PUBLIC_DOUBAN_PROXY || '',
             DisableYellowFilter:
               process.env.NEXT_PUBLIC_DISABLE_YELLOW_FILTER === 'true',
-            EnableWebLive: (fileConfig.lives || {}) ? Object.keys(fileConfig.lives || {}).length > 0 : false,
           },
           UserConfig: {
             AllowRegister: process.env.NEXT_PUBLIC_ENABLE_REGISTER === 'true',
@@ -260,7 +251,6 @@ async function initConfig() {
         DoubanProxy: process.env.NEXT_PUBLIC_DOUBAN_PROXY || '',
         DisableYellowFilter:
           process.env.NEXT_PUBLIC_DISABLE_YELLOW_FILTER === 'true',
-        EnableWebLive: Object.keys(fileConfig.lives || {}).length > 0,
       },
       UserConfig: {
         AllowRegister: process.env.NEXT_PUBLIC_ENABLE_REGISTER === 'true',
@@ -282,15 +272,6 @@ async function initConfig() {
           from: 'config',
           disabled: false,
         })) || [],
-      LiveConfig: Object.entries(fileConfig.lives || {}).map(([key, live]) => ({
-        key,
-        name: live.name,
-        url: live.url,
-        ua: live.ua,
-        epg: live.epg,
-        from: 'config' as const,
-        disabled: false,
-      })),
     } as AdminConfig;
   }
 }
@@ -375,42 +356,6 @@ export async function getConfig(): Promise<AdminConfig> {
       from: 'config',
       disabled: false,
     }));
-
-    // 合并 LiveConfig
-    if (!adminConfig.LiveConfig) {
-      adminConfig.LiveConfig = [];
-    }
-    const livesFromFile = Object.entries(fileConfig.lives || {});
-    const currentLives = new Map(
-      (adminConfig.LiveConfig || []).map((l) => [l.key, l])
-    );
-    livesFromFile.forEach(([key, live]) => {
-      const existing = currentLives.get(key);
-      if (existing) {
-        existing.name = live.name;
-        existing.url = live.url;
-        existing.ua = live.ua;
-        existing.epg = live.epg;
-        existing.from = 'config';
-      } else {
-        currentLives.set(key, {
-          key,
-          name: live.name,
-          url: live.url,
-          ua: live.ua,
-          epg: live.epg,
-          from: 'config',
-          disabled: false,
-        });
-      }
-    });
-    const livesFileKeys = new Set(livesFromFile.map(([key]) => key));
-    currentLives.forEach((live) => {
-      if (!livesFileKeys.has(live.key)) {
-        live.from = 'custom';
-      }
-    });
-    adminConfig.LiveConfig = Array.from(currentLives.values());
 
     const ownerUser = process.env.USERNAME || '';
     // 检查配置中的站长用户是否和 USERNAME 匹配，如果不匹配则降级为普通用户
