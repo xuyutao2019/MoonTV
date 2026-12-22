@@ -2,6 +2,7 @@
 
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
+import { Suspense } from 'react';
 
 import './globals.css';
 import 'sweetalert2/dist/sweetalert2.min.css';
@@ -10,6 +11,7 @@ import { getConfig } from '@/lib/config';
 import RuntimeConfig from '@/lib/runtime';
 
 import { GlobalErrorIndicator } from '../components/GlobalErrorIndicator';
+import ScrollRestoration from '../components/ScrollRestoration';
 import { SiteProvider } from '../components/SiteProvider';
 import { ThemeProvider } from '../components/ThemeProvider';
 
@@ -106,6 +108,9 @@ export default async function RootLayout({
       <body
         className={`${inter.className} min-h-screen bg-white text-gray-900 dark:bg-black dark:text-gray-200`}
       >
+        <Suspense>
+          <ScrollRestoration />
+        </Suspense>
         <ThemeProvider
           attribute='class'
           defaultTheme='system'
