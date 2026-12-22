@@ -1717,11 +1717,15 @@ function PlayPageClient() {
             {/* 操作按钮 */}
             <div className='space-y-3'>
               <button
-                onClick={() =>
-                  videoTitle
-                    ? router.push(`/search?q=${encodeURIComponent(videoTitle)}`)
-                    : router.back()
-                }
+                onClick={() => {
+                  // 优先「后退」回上一页：浏览器会恢复上一页的滚动位置（不会回到页面最顶部）
+                  // 若没有可后退的历史记录（直接打开播放页），再跳转到搜索
+                  if (window.history.length > 1) {
+                    router.back();
+                  } else if (videoTitle) {
+                    router.push(`/search?q=${encodeURIComponent(videoTitle)}`);
+                  }
+                }}
                 className='w-full px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl font-medium hover:from-green-600 hover:to-emerald-700 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl'
               >
                 {videoTitle ? '🔍 返回搜索' : '← 返回上页'}
