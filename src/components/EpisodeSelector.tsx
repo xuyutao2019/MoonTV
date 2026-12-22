@@ -604,7 +604,13 @@ const EpisodeSelector: React.FC<EpisodeSelectorProps> = ({
                 <div className='flex-shrink-0 mt-auto pt-2 border-t border-gray-400 dark:border-gray-700'>
                   <button
                     onClick={() => {
-                      if (videoTitle) {
+                      // 回到之前的搜索页时保持原滚动位置：有历史记录则后退，否则重新搜索
+                      const cameFromSearch =
+                        typeof document !== 'undefined' &&
+                        document.referrer.includes('/search');
+                      if (cameFromSearch && window.history.length > 1) {
+                        router.back();
+                      } else if (videoTitle) {
                         router.push(
                           `/search?q=${encodeURIComponent(videoTitle)}`
                         );
