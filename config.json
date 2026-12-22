@@ -51,10 +51,6 @@
       "api": "https://jinyingzy.com/api.php/provide/vod",
       "name": "金鹰点播"
     },
-    "r155": {
-      "api": "https://155api.com/api.php/provide/vod/?ac=list",
-      "name": "155资源"
-    },
     "iqiyizyapi.com": {
       "name": "🎬-爱奇艺-",
       "api": "https://iqiyizyapi.com/api.php/provide/vod",
@@ -265,11 +261,6 @@
       "name": "🔞麻豆视频",
       "api": "https://91md.me/api.php/provide/vod",
       "detail": "https://91md.me"
-    },
-    "155zy2.com": {
-      "name": "🔞155-资源",
-      "api": "https://155api.com/api.php/provide/vod",
-      "detail": "https://155zy2.com"
     },
     "apiyutu.com": {
       "name": "🔞玉兔资源",
